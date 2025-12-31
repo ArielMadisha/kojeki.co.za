@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gallery - Kojeki</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="brand" href="index.html">Kojeki</a>
+        <nav class="main-nav">
+          <a href="index.html">Home</a>
+          <a href="gallery.html">Gallery</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main">
+      <h2>Gallery</h2>
+      <div class="gallery-grid">
+        <figure>
+          <img loading="lazy" src="images/engine.webp" alt="Full engine overhaul"
+            data-thumb="images/engine.webp" data-full="images/engine.webp"
+            data-placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Crect width='100%25' height='100%25' fill='%23eaf4ff'/%3E%3C/svg%3E"
+            srcset="images/engine.webp 800w"
+            sizes="(max-width:600px) 100vw, 33vw">
+          <figcaption>Full engine overhaul</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="images/brake.webp" alt="Brake & suspension"
+            data-thumb="images/brake.webp" data-full="images/brake.webp"
+            data-placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Crect width='100%25' height='100%25' fill='%23fff6ea'/%3E%3C/svg%3E"
+            srcset="images/brake.webp 800w"
+            sizes="(max-width:600px) 100vw, 33vw">
+          <figcaption>Brake & suspension</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="images/battery.webp" alt="Electrical diagnostics"
+            data-thumb="images/battery.webp" data-full="images/battery.webp"
+            data-placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Crect width='100%25' height='100%25' fill='%23eefaf1'/%3E%3C/svg%3E"
+            srcset="images/battery.webp 800w"
+            sizes="(max-width:600px) 100vw, 33vw">
+          <figcaption>Electrical diagnostics</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="images/service.webp" alt="Service and maintenance"
+            data-thumb="images/service.webp" data-full="images/service.webp"
+            data-placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Crect width='100%25' height='100%25' fill='%23f7f0ff'/%3E%3C/svg%3E"
+            srcset="images/service.webp 800w"
+            sizes="(max-width:600px) 100vw, 33vw">
+          <figcaption>Service and maintenance</figcaption>
+        </figure>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">&copy; Kojeki - Auto Mechanic</div>
+    </footer>
+
+    <script src="js/chatbot.js"></script>
+    <script src="js/lightbox.js"></script>
+  </body>
+</html>

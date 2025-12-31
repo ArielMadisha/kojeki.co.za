@@ -1,0 +1,7 @@
+{
+  "name": "kojeki/website",
+  "description": "Kojeki static site with Ask Jeki chat and PHP booking API",
+  "require": {
+    "phpmailer/phpmailer": "^6.8"
+  }
+}
