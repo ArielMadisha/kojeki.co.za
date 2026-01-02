@@ -11,6 +11,11 @@
   </head>
   <body>
     <header class="site-header">
+      <div class="top-bar">
+        <div class="container top-inner">
+          <div class="top-left" aria-hidden="true"></div>
+        </div>
+      </div>
       <div class="container header-row">
         <a class="brand" href="index.html">Kojeki</a>
         <nav class="main-nav">
@@ -24,36 +29,34 @@
       <h2>Gallery</h2>
       <div class="gallery-grid">
         <figure>
-          <img loading="lazy" src="images/engine.webp" alt="Full engine overhaul"
-            data-thumb="images/engine.webp" data-full="images/engine.webp"
-            data-placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Crect width='100%25' height='100%25' fill='%23eaf4ff'/%3E%3C/svg%3E"
-            srcset="images/engine.webp 800w"
-            sizes="(max-width:600px) 100vw, 33vw">
-          <figcaption>Full engine overhaul</figcaption>
+          <img loading="lazy" src="images/IMG_9452.webp" alt="Engine lift and repair"
+            data-thumb="images/IMG_9452.webp" data-full="images/IMG_9452.webp"
+            srcset="images/IMG_9452.webp 800w" sizes="(max-width:600px) 100vw, 33vw">
+          <figcaption>Engine lift and repair</figcaption>
         </figure>
         <figure>
-          <img loading="lazy" src="images/brake.webp" alt="Brake & suspension"
-            data-thumb="images/brake.webp" data-full="images/brake.webp"
-            data-placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Crect width='100%25' height='100%25' fill='%23fff6ea'/%3E%3C/svg%3E"
-            srcset="images/brake.webp 800w"
-            sizes="(max-width:600px) 100vw, 33vw">
-          <figcaption>Brake & suspension</figcaption>
+          <img loading="lazy" src="images/IMG_9458.webp" alt="Workshop bay overview"
+            data-thumb="images/IMG_9458.webp" data-full="images/IMG_9458.webp"
+            srcset="images/IMG_9458.webp 800w" sizes="(max-width:600px) 100vw, 33vw">
+          <figcaption>Workshop bay overview</figcaption>
         </figure>
         <figure>
-          <img loading="lazy" src="images/battery.webp" alt="Electrical diagnostics"
-            data-thumb="images/battery.webp" data-full="images/battery.webp"
-            data-placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Crect width='100%25' height='100%25' fill='%23eefaf1'/%3E%3C/svg%3E"
-            srcset="images/battery.webp 800w"
-            sizes="(max-width:600px) 100vw, 33vw">
-          <figcaption>Electrical diagnostics</figcaption>
+          <img loading="lazy" src="images/IMG_9453.webp" alt="Engine removal in progress"
+            data-thumb="images/IMG_9453.webp" data-full="images/IMG_9453.webp"
+            srcset="images/IMG_9453.webp 800w" sizes="(max-width:600px) 100vw, 33vw">
+          <figcaption>Engine removal in progress</figcaption>
         </figure>
         <figure>
-          <img loading="lazy" src="images/service.webp" alt="Service and maintenance"
-            data-thumb="images/service.webp" data-full="images/service.webp"
-            data-placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Crect width='100%25' height='100%25' fill='%23f7f0ff'/%3E%3C/svg%3E"
-            srcset="images/service.webp 800w"
-            sizes="(max-width:600px) 100vw, 33vw">
-          <figcaption>Service and maintenance</figcaption>
+          <img loading="lazy" src="images/IMG_9451.webp" alt="Tool bench and parts"
+            data-thumb="images/IMG_9451.webp" data-full="images/IMG_9451.webp"
+            srcset="images/IMG_9451.webp 800w" sizes="(max-width:600px) 100vw, 33vw">
+          <figcaption>Tool bench and parts</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="images/IMG_9459.webp" alt="Front bay work area"
+            data-thumb="images/IMG_9459.webp" data-full="images/IMG_9459.webp"
+            srcset="images/IMG_9459.webp 800w" sizes="(max-width:600px) 100vw, 33vw">
+          <figcaption>Front bay work area</figcaption>
         </figure>
       </div>
     </main>
@@ -61,6 +64,19 @@
     <footer class="site-footer">
       <div class="container">&copy; Kojeki - Auto Mechanic</div>
     </footer>
+
+    <!-- Chat widget -->
+    <div id="jeki-chat" class="chat-widget minimized">
+      <div class="chat-header">
+        <div class="chat-title">Ask Jeki <span class="status">online</span></div>
+        <button class="chat-toggle" type="button" aria-label="Open chat" aria-expanded="false">Open</button>
+      </div>
+      <div class="chat-body" id="chat-body"></div>
+      <form id="chat-form" class="chat-input" onsubmit="return false;">
+        <input id="chat-input" placeholder="Describe your issue or say 'hi'" autocomplete="off" />
+        <button id="chat-send">Send</button>
+      </form>
+    </div>
 
     <script src="js/chatbot.js"></script>
     <script src="js/lightbox.js"></script>

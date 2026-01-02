@@ -3,23 +3,54 @@
   const BOT = 'Jeki';
   const CONTACT_NUMBER = '+27 (60) 633-5115';
 
+  const chatWidget = document.getElementById('jeki-chat');
+  const chatBody = document.getElementById('chat-body');
+  const chatInput = document.getElementById('chat-input');
+  const chatForm = document.getElementById('chat-form');
+  const chatHeader = chatWidget ? chatWidget.querySelector('.chat-header') : null;
+  const toggleBtn = chatWidget ? chatWidget.querySelector('.chat-toggle') : null;
+
+  if(!chatWidget || !chatBody || !chatInput || !chatForm){
+    return;
+  }
+
+  function setMinimized(min){
+    chatWidget.classList.toggle('minimized', min);
+    if(toggleBtn){
+      toggleBtn.textContent = min ? 'Open' : 'Close';
+      toggleBtn.setAttribute('aria-expanded', (!min).toString());
+    }
+    if(!min && chatInput){
+      chatInput.focus();
+    }
+  }
+
+  setMinimized(true);
+
+  if(toggleBtn){
+    toggleBtn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const isMin = chatWidget.classList.contains('minimized');
+      setMinimized(!isMin);
+    });
+  }
+  if(chatHeader){
+    chatHeader.addEventListener('click', (e)=>{
+      if(e.target === toggleBtn) return;
+      const isMin = chatWidget.classList.contains('minimized');
+      setMinimized(!isMin);
+    });
+  }
+
   // open chat when hero button clicked
   document.addEventListener('click', function (e) {
     const t = e.target;
     if (!t) return;
     if (t.id === 'chat-open' || t.closest && t.closest('#chat-open')) {
-      const widget = document.getElementById('jeki-chat');
-      if (widget) {
-        widget.style.display = 'flex';
-        const input = document.getElementById('chat-input');
-        if (input) input.focus();
-      }
+      chatWidget.style.display = 'flex';
+      setMinimized(false);
     }
   });
-
-  const chatBody = document.getElementById('chat-body');
-  const chatInput = document.getElementById('chat-input');
-  const chatForm = document.getElementById('chat-form');
 
   let bookingState = null; // null | 'confirm' | 'ask_name' | 'ask_contact' | 'ask_car' | 'done'
   let bookingData = {};
@@ -92,7 +123,7 @@
               const text = await resp.text().catch(()=>null);
               console.error('booking POST failed', resp.status, resp.statusText, text);
               try{ const key = 'jeki_bookings'; const all = JSON.parse(localStorage.getItem(key)||'[]'); all.push(Object.assign({timestamp:Date.now(), stored_local:true},bookingData)); localStorage.setItem(key,JSON.stringify(all)); }catch(e){}
-              addMessage('Booking saved locally because server returned ' + resp.status + '. Contact <a href="tel:+276063355115">+27 60 633 5115</a> for follow-up.','bot', true);
+              addMessage('Thanks, I have your booking details. Please call <a href="tel:+276063355115">+27 60 633 5115</a> to confirm while we finish processing.','bot', true);
             } else {
               const result = await resp.json().catch(()=>null);
               if(result && result.success){
@@ -158,7 +189,7 @@
     }
 
     // default fallback
-    addMessage('Hi — I am Ask Jeki. Describe the issue (engine, brakes, battery, oil leak, flat tyre) or say "book" to make a booking.','bot');
+    addMessage('Hi — I am Jeki. Describe the issue (engine, brakes, battery, oil leak, flat tyre) or say "book" to make a booking.','bot');
   }
 
   // wire up form

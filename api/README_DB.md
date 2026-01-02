@@ -1,6 +1,6 @@
 Database initialization
 
-If you haven't created the database and bookings table yet, use one of the following options:
+Opions database and bookings table:
 
 1) phpMyAdmin (recommended on shared hosting)
 - Log into cPanel -> phpMyAdmin
@@ -13,7 +13,7 @@ If you haven't created the database and bookings table yet, use one of the follo
 
 ```bash
 php api/init_db.php
-# or open https://yourdomain.co.za/api/init_db.php
+# or open https://kojeki.co.za/api/init_db.php
 ```
 
 The script will attempt to create the database (if allowed) and the `bookings` table and will add missing `ip` and `mail_sent` columns if necessary.

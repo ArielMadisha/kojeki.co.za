@@ -2,6 +2,16 @@
 header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/config.php';
 
+function db_connect() {
+    $mysqli = new mysqli('www.kojeki.co.za', 'kojekid5v4g6_root','qxU?!eaDnh7#nGV0','kojeki_workshop');
+    if ($mysqli->connect_error) {
+        http_response_code(500);
+        echo json_encode(['success'=>false,'error'=>'Database connection failed']);
+        exit;
+    }
+    return $mysqli;
+}
+
 $method = $_SERVER['REQUEST_METHOD'];
 if ($method !== 'POST') {
     http_response_code(405);
@@ -138,15 +148,15 @@ if (defined('EMAIL_TO') && defined('EMAIL_FROM')) {
 
     if ($phPMailerAvailable) {
         try {
-            $mail = new PHPMailer\\PHPMailer\\PHPMailer(true);
+            $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
             if (defined('USE_SMTP') && USE_SMTP) {
                 $mail->isSMTP();
-                $mail->Host = SMTP_HOST;
+                $mail->Host = 'mail.kojeki.co.za';
                 $mail->SMTPAuth = true;
-                $mail->Username = SMTP_USER;
-                $mail->Password = SMTP_PASS;
-                $mail->SMTPSecure = SMTP_SECURE;
-                $mail->Port = SMTP_PORT;
+                $mail->Username = 'pass';
+                $mail->Password = 'pass';
+                $mail->SMTPSecure = 'ssl';
+                $mail->Port = 465;
             }
             $mail->setFrom(EMAIL_FROM);
             $mail->addAddress(EMAIL_TO);

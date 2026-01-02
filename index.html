@@ -14,7 +14,7 @@
     <header class="site-header">
       <div class="top-bar">
         <div class="container top-inner">
-          <div class="top-left">Call us: <a href="tel:+276063355115">+27 60 633 5115</a></div>
+          <div class="top-left" aria-hidden="true"></div>
         </div>
       </div>
       <div class="container header-row">
@@ -65,39 +65,34 @@
         <h3>Location</h3>
         <p>Visit our workshop: 4235 B Suurman Road, Majaneng — Next to Sondela Guest House.</p>
         <div class="map-wrap">
-          <iframe
-            src="https://maps.google.com/maps?q=4235%20B%20Suurman%20Road%20Majaneng&z=15&output=embed"
-            loading="lazy" referrerpolicy="no-referrer-when-downgrade" aria-label="Kojeki workshop location"></iframe>
+          <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3431.620333925208!2d28.244063087967838!3d-25.360796201404725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e1!3m2!1sen!2sza!4v1767323018259!5m2!1sen!2sza" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
-        <p><a href="https://maps.app.goo.gl/KATFCGi4BPC96iY79" target="_blank" rel="noopener">Open in Google Maps</a></p>
+        <p><a href="https://maps.google.com/maps?q=-25.360796,28.244063" target="_blank" rel="noopener">Open in Google Maps</a></p>
       </section>
 
       <section class="gallery-preview">
         <h3>Gallery</h3>
         <div class="thumbs">
           <figure>
-            <img loading="lazy" alt="Engine repair"
-              src="images/engine.webp"
-              data-thumb="images/engine.webp" data-full="images/engine.webp"
-              data-placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Crect width='100%25' height='100%25' fill='%23eaf4ff'/%3E%3C/svg%3E"
-              srcset="images/engine.webp 800w" sizes="(max-width:600px) 100vw, 30vw">
-            <figcaption>Engine repair</figcaption>
+            <img loading="lazy" alt="Engine lift and repair"
+              src="images/IMG_9452.webp"
+              data-thumb="images/IMG_9452.webp" data-full="images/IMG_9452.webp"
+              srcset="images/IMG_9452.webp 800w" sizes="(max-width:600px) 100vw, 30vw">
+            <figcaption>Engine lift and repair</figcaption>
           </figure>
           <figure>
-            <img loading="lazy" alt="Brake service"
-              src="images/brake.webp"
-              data-thumb="images/brake.webp" data-full="images/brake.webp"
-              data-placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Crect width='100%25' height='100%25' fill='%23fff6ea'/%3E%3C/svg%3E"
-              srcset="images/brake.webp 800w" sizes="(max-width:600px) 100vw, 30vw">
-            <figcaption>Brake service</figcaption>
+            <img loading="lazy" alt="Workshop bay overview"
+              src="images/IMG_9458.webp"
+              data-thumb="images/IMG_9458.webp" data-full="images/IMG_9458.webp"
+              srcset="images/IMG_9458.webp 800w" sizes="(max-width:600px) 100vw, 30vw">
+            <figcaption>Workshop bay overview</figcaption>
           </figure>
           <figure>
-            <img loading="lazy" alt="Battery & electrical"
-              src="images/battery.webp"
-              data-thumb="images/battery.webp" data-full="images/battery.webp"
-              data-placeholder="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Crect width='100%25' height='100%25' fill='%23eefaf1'/%3E%3C/svg%3E"
-              srcset="images/battery.webp 800w" sizes="(max-width:600px) 100vw, 30vw">
-            <figcaption>Battery & electrical</figcaption>
+            <img loading="lazy" alt="Engine removal in progress"
+              src="images/IMG_9453.webp"
+              data-thumb="images/IMG_9453.webp" data-full="images/IMG_9453.webp"
+              srcset="images/IMG_9453.webp 800w" sizes="(max-width:600px) 100vw, 30vw">
+            <figcaption>Engine removal in progress</figcaption>
           </figure>
         </div>
         <p><a class="btn" href="gallery.html">View full gallery</a></p>
@@ -109,8 +104,11 @@
     </footer>
 
     <!-- Chat widget -->
-    <div id="jeki-chat" class="chat-widget">
-      <div class="chat-header">Ask Jeki <span class="status">online</span></div>
+    <div id="jeki-chat" class="chat-widget minimized">
+      <div class="chat-header">
+        <div class="chat-title">Ask Jeki <span class="status">online</span></div>
+        <button class="chat-toggle" type="button" aria-label="Open chat" aria-expanded="false">Open</button>
+      </div>
       <div class="chat-body" id="chat-body"></div>
       <form id="chat-form" class="chat-input" onsubmit="return false;">
         <input id="chat-input" placeholder="Describe your issue or say 'hi'" autocomplete="off" />
